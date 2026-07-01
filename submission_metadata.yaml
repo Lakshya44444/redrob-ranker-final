@@ -1,0 +1,64 @@
+team_name: "Roorkee_wale"
+
+primary_contact:
+  name: "Lakshya Gupta"
+  email: "lg940002@gmail.com"
+  phone: "Not provided"
+
+team_members:
+  - name: "Mahi garg"
+    email: "mahiiggarg@gmail.com"
+    role: "ML Engineer"
+
+github_repo: "Not published in metadata; submit the final GitHub URL in the portal"
+
+sandbox_link: "Not deployed in metadata; app.py runs locally with Streamlit"
+
+reproduce_command: "python rank.py --candidates ./candidates.jsonl --out ./submission.csv"
+
+compute:
+  platform: "Local Windows 11 box"
+  cpu_cores: 8
+  ram_gb: 16
+  python_version: "3.13"
+  os: "Windows 11"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: true
+  pre_computation_time_minutes: 45
+
+ai_tools_used:
+  - "AI-assisted development tools"
+
+ai_usage_summary: |
+  Used AI-assisted development tools for code review, documentation polishing,
+  and implementation support. No candidate data was sent to any hosted LLM, and
+  the ranking pipeline itself makes zero network/LLM calls - it is pure local
+  NumPy + a precomputed sentence-transformers embedding matrix on CPU.
+
+methodology_summary: |
+  Hybrid retrieval -> structured fit -> cross-encoder rerank. Stage 0 fuses a
+  dense bi-encoder (bge-small-en-v1.5, precomputed) with a BM25 sparse retriever
+  via Reciprocal Rank Fusion. Stage 1 combines that retrieval score with eight
+  interpretable signals (role/title taxonomy, plain-language career evidence,
+  genuine-skill trust, experience band, location, education, and an explicit
+  keyword-stuffer index) modulated by JD soft-disqualifiers (consulting-only,
+  research-only, CV/speech-without-NLP, title-hopping) and a behavioral-
+  availability factor from the 23 Redrob signals. Honeypots are caught by
+  internal-consistency checks calibrated to the stated ~80 planted profiles and
+  are forced to the bottom. Stage 2 cross-encodes only the top ~1,500 shortlist
+  (ms-marco-MiniLM-L-6-v2). Each candidate is also scored against 6 decomposed
+  JD facets for interpretable reasoning. A self-evaluation harness (evaluate.py)
+  reports a component ablation (NDCG/MAP/MRR) plus an offline-to-online
+  correlation proxy and bootstrap CIs. A separate harness (validate_offline.py)
+  can independently grade a stratified sample with an LLM at development time to
+  estimate calibration against the hidden metric (never invoked during ranking).
+  Ranking reproduces in ~150s on 8 CPU cores, no network calls; embeddings are
+  precomputed offline.
+
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true

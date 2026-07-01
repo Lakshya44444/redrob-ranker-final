@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+*.jsonl
+*.jsonl.gz
+artifacts/embeddings.npy
+
+precompute.log
+
+*.csv
+!submission.csv
+!sample_submission.csv
+
+.DS_Store
+~$*
